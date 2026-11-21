@@ -1,0 +1,66 @@
+rules_version = '2';
+
+// DAYLIFE Firestore rules: deny by default; every document is owned by exactly one user.
+// Confidential and highly sensitive records must arrive encrypted (client-side AES-GCM) - the server
+// never receives their plaintext. Versions must increase monotonically (no silent overwrite of newer data).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function kindFor() {
+      return {
+        'tasks': 'task', 'reminders': 'reminder', 'events': 'event', 'documents': 'document', 'bills': 'bill',
+        'subscriptions': 'subscription', 'assets': 'asset', 'purchases': 'purchase', 'savedItems': 'saved',
+        'knowledge': 'note', 'goals': 'goal'
+      };
+    }
+
+    function validEnc(e) {
+      return e is map && e.keys().hasOnly(['v', 'iv', 'ct']) && e.v == 1
+        && e.iv is string && e.iv.size() <= 32
+        && e.ct is string && e.ct.size() <= 900000;
+    }
+
+    function validRecord(collection, docId) {
+      let d = request.resource.data;
+      let sensitive = d.classification in ['CONFIDENTIAL', 'HIGHLY_SENSITIVE'];
+      return d.keys().hasAll(['kind', 'classification', 'schemaVersion', 'version', 'updatedAt', 'deleted'])
+        && d.keys().hasOnly(['kind', 'classification', 'schemaVersion', 'version', 'updatedAt', 'deleted', 'data', 'enc'])
+        && d.kind == kindFor()[collection]
+        && d.classification in ['PUBLIC', 'PERSONAL', 'CONFIDENTIAL', 'HIGHLY_SENSITIVE']
+        && d.schemaVersion == 1
+        && d.version is int && d.version >= 1
+        && d.updatedAt is string && d.updatedAt.size() <= 40
+        && d.deleted is bool
+        // Sensitive records: ciphertext only, never a plaintext `data` map.
+        && (!sensitive || (('enc' in d) && validEnc(d.enc) && !('data' in d)))
+        && (!('enc' in d) || validEnc(d.enc))
+        // Plaintext (PUBLIC/PERSONAL) must be a bounded map whose id matches the document id.
+        && (!('data' in d) || (d.data is map && d.data.size() <= 30 && d.data.id == docId && d.data.kind == d.kind))
+        && (!d.deleted || (!('data' in d) && !('enc' in d)))
+        && docId.size() >= 8 && docId.size() <= 64
+        // Optimistic concurrency: versions only move forward.
+        && (resource == null || d.version > resource.data.version);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['profile', 'preferences', 'privacySettings', 'connectedServices', 'updatedAt'])
+        && request.resource.size() < 20000;
+
+      match /{collection}/{docId} {
+        allow read: if isOwner(uid) && collection in kindFor();
+        allow create, update: if isOwner(uid) && collection in kindFor() && validRecord(collection, docId);
+        allow delete: if isOwner(uid) && collection in kindFor();
+      }
+    }
+
+    // Everything else, including rate-limit bookkeeping used by Cloud Functions, is server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

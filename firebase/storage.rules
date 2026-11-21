@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// DAYLIFE Storage: only client-side encrypted blobs, owned by the uploader, bounded in size.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{uid}/files/{fileId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && fileId.size() <= 64
+        && request.resource.size < 20 * 1024 * 1024
+        && request.resource.contentType == 'application/octet-stream';
+      allow update: if false; // blobs are immutable; upload a new one
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
