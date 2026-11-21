@@ -30,7 +30,7 @@ Never put real values in `.env.example`; it is committed.
 
 1. `npm run build:dev`
 2. `chrome://extensions` → Developer mode → **Load unpacked** → select `dist/`
-3. Click the DAYLIFE toolbar icon or press **Alt+Shift+D** to open the side panel.
+3. Click the Day In Life toolbar icon or press **Alt+Shift+D** to open the side panel.
 
 After each rebuild click the reload icon on the extension card. If you set `VITE_EXTENSION_PUBLIC_KEY`,
 the extension ID is fixed (see [google-oauth-setup.md](google-oauth-setup.md)); if you change the key,
@@ -52,5 +52,5 @@ evidence of real inference. Real inference is verified only in the AI Lab.
 ## Debugging
 
 - Side panel: right-click inside the panel → Inspect.
-- Service worker: `chrome://extensions` → DAYLIFE → "service worker" link.
+- Service worker: `chrome://extensions` → Day In Life → "service worker" link.
 - On-device model status: `chrome://on-device-internals`.

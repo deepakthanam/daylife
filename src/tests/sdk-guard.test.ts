@@ -1,6 +1,6 @@
 /**
  * Guard against a verified SDK behaviour: without `globalThis.LanguageModel`, Firebase AI Logic creates no
- * on-device adapter and routes ONLY_ON_DEVICE requests to the cloud. DAYLIFE must refuse before the SDK is touched.
+ * on-device adapter and routes ONLY_ON_DEVICE requests to the cloud. Day In Life must refuse before the SDK is touched.
  */
 import { describe, expect, it, vi } from 'vitest';
 

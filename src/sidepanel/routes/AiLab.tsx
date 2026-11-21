@@ -97,7 +97,7 @@ export default function AiLab() {
     <div className="stack">
       <div>
         <h1 className="page-title row"><FlaskConical size={20} /> Hybrid AI Lab</h1>
-        <p className="page-sub">Proves real Firebase AI Logic hybrid inference. The source label comes from the SDK’s <span className="mono">inferenceSource</span>, not from DAYLIFE.</p>
+        <p className="page-sub">Proves real Firebase AI Logic hybrid inference. The source label comes from the SDK’s <span className="mono">inferenceSource</span>, not from Day In Life.</p>
       </div>
 
       <div className="card">
@@ -125,7 +125,7 @@ export default function AiLab() {
         ) : (
           <>
             <p className="muted small" style={{ marginTop: 0 }}>
-              DAYLIFE never downloads the model automatically. The first download can take several minutes and needs free disk space. You can postpone it; local-only features then use built-in rules.
+              Day In Life never downloads the model automatically. The first download can take several minutes and needs free disk space. You can postpone it; local-only features then use built-in rules.
             </p>
             <button className="btn primary" onClick={() => void enable()} disabled={progress !== null && progress < 1 || local === 'unsupported' || local === 'unavailable'}>
               <Cpu size={15} /> {local === 'downloading' ? 'Resume / track download' : 'Enable offline AI'}
@@ -187,7 +187,7 @@ export default function AiLab() {
       )}
 
       <Banner icon={<ShieldCheck size={16} />}>
-        Safety guard: Firebase AI Logic sends requests to the cloud when Chrome has no Prompt API, even in <span className="mono">ONLY_ON_DEVICE</span> mode. DAYLIFE checks for the Prompt API itself first, and discards any local-only response that doesn’t report <span className="mono">on_device</span>.
+        Safety guard: Firebase AI Logic sends requests to the cloud when Chrome has no Prompt API, even in <span className="mono">ONLY_ON_DEVICE</span> mode. Day In Life checks for the Prompt API itself first, and discards any local-only response that doesn’t report <span className="mono">on_device</span>.
       </Banner>
     </div>
   );

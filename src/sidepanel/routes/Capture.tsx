@@ -31,7 +31,7 @@ export function classifyCapture(c: Pick<PendingCapture, 'text' | 'sensitivePage'
 }
 
 const TITLES: Record<PendingCapture['action'], [string, JSX.Element]> = {
-  save_selection: ['Save to DAYLIFE', <BookmarkPlus size={18} />], save_article: ['Save article', <BookmarkPlus size={18} />],
+  save_selection: ['Save to Day In Life', <BookmarkPlus size={18} />], save_article: ['Save article', <BookmarkPlus size={18} />],
   save_learning: ['Save learning material', <Lightbulb size={18} />], save_news: ['Save news item', <BookmarkPlus size={18} />],
   save_link: ['Save link', <BookmarkPlus size={18} />], save_document_ref: ['Save document reference', <BookmarkPlus size={18} />],
   save_product: ['Save product', <ShoppingBag size={18} />], save_invoice: ['Save invoice details', <Receipt size={18} />],
@@ -46,7 +46,7 @@ export default function Capture({ capture, onClose }: { capture: PendingCapture;
   return (
     <Sheet title={title} icon={icon} onClose={onClose}>
       {capture.error ? <Banner tone="amber">{capture.error}</Banner> : !capture.text.trim() ? (
-        <Banner tone="amber">Nothing was captured. Select some text first, then right-click → Save to DAYLIFE.</Banner>
+        <Banner tone="amber">Nothing was captured. Select some text first, then right-click → Save to Day In Life.</Banner>
       ) : (
         <div className="stack">
           <div className="row wrap faint">
@@ -54,7 +54,7 @@ export default function Capture({ capture, onClose }: { capture: PendingCapture;
             <span className="grow" style={{ overflowWrap: 'anywhere' }}>{safeHost(capture.linkUrl ?? capture.url)}</span>
             <span>{capture.text.length.toLocaleString()} chars{capture.truncated ? ' (trimmed)' : ''}</span>
           </div>
-          {info.injection > 0 && <Banner tone="amber" icon={<AlertTriangle size={16} />}>This content contains text that tries to instruct an AI. DAYLIFE treats it strictly as data and will not follow it.</Banner>}
+          {info.injection > 0 && <Banner tone="amber" icon={<AlertTriangle size={16} />}>This content contains text that tries to instruct an AI. Day In Life treats it strictly as data and will not follow it.</Banner>}
           {Object.keys(info.pii).length > 0 && (
             <Banner tone={info.cls === 'HIGHLY_SENSITIVE' ? 'red' : 'amber'}>
               Sensitive information detected: {Object.entries(info.pii).map(([k, n]) => `${n} ${k}`).join(', ')}.{' '}
@@ -169,7 +169,7 @@ function Generic({ capture, cls, onClose }: { capture: PendingCapture; cls: Data
         rec = await createRecord({ kind: 'saved', title, classification: cls, tags: tagList, provenance, source: { type: 'capture', url, capturedAt: capture.at }, data: { subtype, url, summary, excerpt: capture.text.slice(0, 6000), status: 'unread' } });
       }
       for (const id of chosen) await link(rec.id, id, 'related');
-      toast('Saved to DAYLIFE');
+      toast('Saved to Day In Life');
       onClose();
     } catch (e) {
       toast(errText(e), true);
@@ -328,7 +328,7 @@ function Product({ capture, cls, onClose }: { capture: PendingCapture; cls: Data
         <label className="field"><span>Delivery</span><input className="input" value={p.delivery ?? ''} onChange={(e) => setP({ ...p, delivery: e.target.value || undefined })} /></label>
         <label className="field full"><span>Key specs (one per line)</span><textarea className="textarea" value={p.specs.join('\n')} onChange={(e) => setP({ ...p, specs: e.target.value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 12) })} /></label>
       </div>
-      <div className="faint">Price captured {new Date(capture.at).toLocaleString()} from {safeHost(capture.url)}. DAYLIFE never buys anything.</div>
+      <div className="faint">Price captured {new Date(capture.at).toLocaleString()} from {safeHost(capture.url)}. Day In Life never buys anything.</div>
       <TransparencyBar t={ai.out.t} stored={false} />
       <div className="sheet-actions"><button className="btn" onClick={onClose}>Discard</button><button className="btn primary" disabled={!p.name.trim()} onClick={() => void save()}>Add to shopping list</button></div>
     </div>

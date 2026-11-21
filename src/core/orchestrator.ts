@@ -81,7 +81,7 @@ export async function ask(question: string, opts: { kinds?: Set<RecordKind>; sig
   const fallback = (): SchemaOutput<'answer'> => ({
     answer: hits.length
       ? `I found ${hits.length} related record${hits.length > 1 ? 's' : ''} in your local data (matched by keywords, no AI used).`
-      : 'I could not find anything about that in the records you have shared with DAYLIFE.',
+      : 'I could not find anything about that in the records you have shared with Day In Life.',
     statements: hits.slice(0, 8).map((r) => ({ text: contextFor(r).replace(/^\[[^\]]+\]\s*/, ''), type: 'fact' as const, sourceIds: [r.id] })),
     proposedActions: [],
   });

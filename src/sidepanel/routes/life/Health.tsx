@@ -27,7 +27,7 @@ export default function Health() {
         <div className="card-head"><ShieldCheck size={16} /><h3>Before you turn on Health records</h3></div>
         <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
           <li>Health documents are classified <b>highly sensitive</b>: encrypted in your vault and processed only by on-device AI. They are never sent to cloud AI.</li>
-          <li>DAYLIFE organises records and appointments. It does <b>not</b> diagnose conditions or recommend treatment. Always consult a qualified professional.</li>
+          <li>Day In Life organises records and appointments. It does <b>not</b> diagnose conditions or recommend treatment. Always consult a qualified professional.</li>
           <li>Health records are excluded from cloud sync unless you explicitly enable the Documents category, and even then they are end-to-end encrypted.</li>
         </ul>
         <button className="btn primary" onClick={async () => { await chrome.storage.local.set({ [KEY]: new Date().toISOString() }); await audit('settings', { health: 'enabled' }); setConsent(true); }}>I understand — turn on</button>

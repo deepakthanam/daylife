@@ -55,7 +55,7 @@ export default function Knowledge() {
         <div className="seg"><button aria-pressed={filter === 'unread'} onClick={() => setFilter('unread')}>Unread</button><button aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All</button></div>
       </div>
       <div className="card flush">
-        {shown.length === 0 ? <Empty icon={<BookOpen size={20} />} title="Nothing to read">Right-click any page → Save to DAYLIFE → Save article.</Empty> : (
+        {shown.length === 0 ? <Empty icon={<BookOpen size={20} />} title="Nothing to read">Right-click any page → Save to Day In Life → Save article.</Empty> : (
           <ul className="list">
             {shown.map((r) => (
               <li key={r.id} className="item">

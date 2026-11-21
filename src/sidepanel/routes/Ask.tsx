@@ -97,7 +97,7 @@ export default function Ask() {
 
   return (
     <div>
-      <h1 className="page-title">Ask DAYLIFE</h1>
+      <h1 className="page-title">Ask Day In Life</h1>
       <p className="page-sub">Answers come only from records you’ve shared. Sources are shown for every answer.</p>
 
       <div className="card soft" style={{ padding: 10 }}>

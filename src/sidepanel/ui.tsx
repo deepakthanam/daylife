@@ -210,7 +210,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
                 {consent.decision.dataClasses.map((c) => <ClassBadge key={c} c={c} />)}
               </div>
             </div>
-            <div className="faint row"><ShieldCheck size={14} /> Sent to Gemini through Firebase AI Logic (App Check protected). Not used to build a profile; DAYLIFE stores no prompt logs.</div>
+            <div className="faint row"><ShieldCheck size={14} /> Sent to Gemini through Firebase AI Logic (App Check protected). Not used to build a profile; Day In Life stores no prompt logs.</div>
             {consent.decision.maxClass === 'PERSONAL' && (
               <label className="check small"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Don’t ask again for this task until the panel closes</label>
             )}

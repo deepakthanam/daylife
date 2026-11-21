@@ -46,7 +46,7 @@ function Setup({ onDone }: { onDone: () => void }) {
     return (
       <div className="card stack">
         <div className="card-head"><KeyRound size={16} /><h3>Save your recovery code</h3></div>
-        <p className="muted small" style={{ margin: 0 }}>This is the only way to recover the vault if you forget your passphrase. DAYLIFE cannot recover it for you — no copy is stored anywhere else.</p>
+        <p className="muted small" style={{ margin: 0 }}>This is the only way to recover the vault if you forget your passphrase. Day In Life cannot recover it for you — no copy is stored anywhere else.</p>
         <div className="recovery" aria-label="Recovery code">{code}</div>
         <div className="row">
           <button className="btn sm" onClick={() => void navigator.clipboard.writeText(code)}>Copy</button>
@@ -158,7 +158,7 @@ function Documents() {
       <div className="card flush" style={{ marginTop: 10 }}>
         {shown.length === 0 ? (
           <Empty icon={<FileText size={20} />} title={docs.length ? 'No matches' : 'No documents yet'} action={!docs.length && <button className="btn" onClick={() => setAdding(true)}>Add your first document</button>}>
-            {!docs.length && 'Add policies, receipts, warranties or IDs. DAYLIFE tracks expiry dates and links them to your assets.'}
+            {!docs.length && 'Add policies, receipts, warranties or IDs. Day In Life tracks expiry dates and links them to your assets.'}
           </Empty>
         ) : (
           <ul className="list">

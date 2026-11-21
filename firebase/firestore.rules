@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// DAYLIFE Firestore rules: deny by default; every document is owned by exactly one user.
+// Day In Life Firestore rules: deny by default; every document is owned by exactly one user.
 // Confidential and highly sensitive records must arrive encrypted (client-side AES-GCM) - the server
 // never receives their plaintext. Versions must increase monotonically (no silent overwrite of newer data).
 service cloud.firestore {

@@ -1,5 +1,5 @@
 /**
- * AI engine routing tests with a MOCKED Firebase AI module. These verify DAYLIFE's routing, consent and
+ * AI engine routing tests with a MOCKED Firebase AI module. These verify Day In Life's routing, consent and
  * fallback logic only. They are not evidence of real inference; real local/cloud inference is demonstrated
  * in the extension's Hybrid AI Lab (see docs/local-development.md).
  */

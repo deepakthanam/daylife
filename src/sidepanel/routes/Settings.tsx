@@ -23,7 +23,7 @@ export default function Settings() {
   return (
     <div>
       <h1 className="page-title">Privacy Centre</h1>
-      <p className="page-sub">You control what DAYLIFE stores, where AI runs and what syncs.</p>
+      <p className="page-sub">You control what Day In Life stores, where AI runs and what syncs.</p>
       <Account />
       <Connections />
       <AiPrivacy />
@@ -48,7 +48,7 @@ function Account() {
     void import('../../firebase/auth').then(async (m) => { off = await m.onUser(setUser); });
     return () => off?.();
   }, []);
-  if (!firebaseConfigured) return <Section title="Account" icon={<LogIn size={13} />}><Banner>DAYLIFE is running <b>local-only</b>: no Firebase project is configured in this build. Everything works on this device; sign-in, sync and cloud AI need setup (docs/firebase-setup.md).</Banner></Section>;
+  if (!firebaseConfigured) return <Section title="Account" icon={<LogIn size={13} />}><Banner>Day In Life is running <b>local-only</b>: no Firebase project is configured in this build. Everything works on this device; sign-in, sync and cloud AI need setup (docs/firebase-setup.md).</Banner></Section>;
   if (!cloudConfigured) return <Section title="Account" icon={<LogIn size={13} />}><Banner tone="amber">This release build has no App Check attestation for extensions yet, so cloud features stay off. Use a development build for the hackathon demo (see docs/security.md).</Banner></Section>;
   return (
     <Section title="Account" icon={<LogIn size={13} />}>
@@ -90,7 +90,7 @@ function Connections() {
             <div className="grow"><div>{s.label} {c && <span className="badge green">Connected</span>}</div><div className="faint">{c ? `Since ${fmtDate(c.connectedAt)}${c.write ? ' · can create items' : ' · read-only'}` : s.desc}</div></div>
             {c ? (
               <button className="btn sm" onClick={async () => {
-                if (!(await confirm({ title: `Disconnect ${s.label}?`, body: 'DAYLIFE will drop its access token and revoke the grant at Google. Google revokes access for all DAYLIFE Google features at once, so you may need to reconnect others.', confirm: 'Disconnect', danger: true }))) return;
+                if (!(await confirm({ title: `Disconnect ${s.label}?`, body: 'Day In Life will drop its access token and revoke the grant at Google. Google revokes access for all Day In Life Google features at once, so you may need to reconnect others.', confirm: 'Disconnect', danger: true }))) return;
                 await (await import('../../integrations/google')).disconnect(s.id);
                 conns.reload();
                 toast(`${s.label} disconnected`);
@@ -203,12 +203,12 @@ function Data() {
       </div>
       <div className="setting">
         <Trash2 size={16} /><div className="grow"><div>Erase this device</div><div className="faint">Deletes every local record, vault key, cache and log.</div></div>
-        <button className="btn sm danger" onClick={async () => { if (await confirm({ title: 'Erase all DAYLIFE data on this device?', body: 'This cannot be undone. Export first if you want a copy. Cloud data (if any) is not affected.', confirm: 'Erase device', danger: true })) { await wipeLocal(); location.reload(); } }}>Erase</button>
+        <button className="btn sm danger" onClick={async () => { if (await confirm({ title: 'Erase all Day In Life data on this device?', body: 'This cannot be undone. Export first if you want a copy. Cloud data (if any) is not affected.', confirm: 'Erase device', danger: true })) { await wipeLocal(); location.reload(); } }}>Erase</button>
       </div>
       {cloudConfigured && (
         <div className="setting">
           <UserX size={16} /><div className="grow"><div>Delete account</div><div className="faint">Deletes your cloud records, files and Firebase account, then erases this device.</div></div>
-          <button className="btn sm danger" onClick={async () => { if (await confirm({ title: 'Delete your DAYLIFE account?', body: 'All cloud data and your account will be permanently deleted, and this device will be erased.', confirm: 'Delete account', danger: true })) { try { await deleteAccount(); location.reload(); } catch (e) { toast(errText(e), true); } }}}>Delete</button>
+          <button className="btn sm danger" onClick={async () => { if (await confirm({ title: 'Delete your Day In Life account?', body: 'All cloud data and your account will be permanently deleted, and this device will be erased.', confirm: 'Delete account', danger: true })) { try { await deleteAccount(); location.reload(); } catch (e) { toast(errText(e), true); } }}}>Delete</button>
         </div>
       )}
     </Section>
@@ -240,7 +240,7 @@ function Appearance() {
       <div className="seg" role="group" aria-label="Theme">
         {(['system', 'light', 'dark'] as const).map((t) => <button key={t} aria-pressed={s.theme === t} onClick={() => void updateSettings({ theme: t })}>{t[0]!.toUpperCase() + t.slice(1)}</button>)}
       </div>
-      <div className="faint" style={{ marginTop: 8 }}>DAYLIFE {chrome.runtime.getManifest().version}{isDevBuild ? ' · development build' : ''} · Shortcut <span className="kbd">Alt</span>+<span className="kbd">Shift</span>+<span className="kbd">D</span></div>
+      <div className="faint" style={{ marginTop: 8 }}>Day In Life {chrome.runtime.getManifest().version}{isDevBuild ? ' · development build' : ''} · Shortcut <span className="kbd">Alt</span>+<span className="kbd">Shift</span>+<span className="kbd">D</span></div>
     </Section>
   );
 }

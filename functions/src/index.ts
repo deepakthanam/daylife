@@ -1,5 +1,5 @@
 /**
- * DAYLIFE Cloud Functions. Deliberately small: the client is offline-first and does its own AI policy
+ * Day In Life Cloud Functions. Deliberately small: the client is offline-first and does its own AI policy
  * enforcement; the backend handles only operations that must be privileged.
  *
  * Every callable: requires Firebase Auth, enforces App Check (and consumes limited-use tokens for replay

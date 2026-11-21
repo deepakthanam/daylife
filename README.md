@@ -1,8 +1,8 @@
-# DAYLIFE — The AI Life Companion
+# Day In Life — The AI Life Companion
 
 **Your life. Organised. Intelligent. Protected.**
 
-DAYLIFE is a Manifest V3 Chrome extension (side panel) that organises tasks, reminders, bills, documents,
+Day In Life is a Manifest V3 Chrome extension (side panel) that organises tasks, reminders, bills, documents,
 assets, purchases and saved knowledge — and uses **Firebase AI Logic hybrid inference** to run Gemini Nano
 on-device when it can, and Gemini in the cloud only when policy and the user allow it.
 

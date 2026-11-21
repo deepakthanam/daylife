@@ -1,4 +1,4 @@
-// Generates the DAYLIFE icon PNGs (no external tools). A charcoal rounded square
+// Generates the Day In Life icon PNGs (no external tools). A charcoal rounded square
 // with a warm cream "sun-on-horizon" mark. Run: node scripts/gen-icons.mjs
 import { deflateSync } from 'node:zlib';
 import { writeFileSync, mkdirSync } from 'node:fs';

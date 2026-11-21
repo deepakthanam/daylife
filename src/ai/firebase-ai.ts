@@ -201,17 +201,35 @@ export async function generateText(mode: SdkMode, prompt: string, signal?: Abort
 export interface Citation {
   uri: string;
   title?: string;
+  /** Index of the grounding chunk this came from (to resolve groundingSupports). */
+  chunkIndex?: number;
 }
 /** Cloud-only research with Google Search grounding. Returns citations from grounding metadata. */
-export async function groundedResearch(prompt: string, signal?: AbortSignal): Promise<{ text: string; citations: Citation[]; source: InferenceSourceValue }> {
+/** Which part of the answer a set of grounding sources supports (indices into `citations` by chunkIndex). */
+export interface GroundingSupportRef {
+  text: string;
+  chunkIndices: number[];
+}
+
+export async function groundedResearch(prompt: string, signal?: AbortSignal): Promise<{
+  text: string;
+  citations: Citation[];
+  supports: GroundingSupportRef[];
+  /** Google Search suggestions HTML (static HTML/CSS, no script) that the grounding terms require apps to display. */
+  searchEntryHtml?: string;
+  source: InferenceSourceValue;
+}> {
   const model = await getModel({ mode: 'only_in_cloud', grounding: true, maxOutputTokens: 1200 });
   const result = await model.generateContent(prompt, { signal, timeout: 45_000 });
-  const chunks = result.response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
-  const citations = chunks
-    .map((c) => c.web)
-    .filter((w): w is NonNullable<typeof w> & { uri: string } => Boolean(w?.uri))
-    .map((w) => ({ uri: w.uri, title: w.title }));
-  return { text: result.response.text(), citations, source: 'in_cloud' };
+  const meta = result.response.candidates?.[0]?.groundingMetadata;
+  const citations: Citation[] = [];
+  (meta?.groundingChunks ?? []).forEach((c, chunkIndex) => {
+    if (c.web?.uri) citations.push({ uri: c.web.uri, title: c.web.title, chunkIndex });
+  });
+  const supports = (meta?.groundingSupports ?? [])
+    .filter((s) => s.segment?.text && s.groundingChunkIndices?.length)
+    .map((s) => ({ text: s.segment!.text, chunkIndices: s.groundingChunkIndices! }));
+  return { text: result.response.text(), citations, supports, searchEntryHtml: meta?.searchEntryPoint?.renderedContent, source: 'in_cloud' };
 }
 
 /** Multi-turn cloud chat. History lives in the returned session (memory only). */

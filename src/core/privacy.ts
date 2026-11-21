@@ -42,7 +42,7 @@ export async function deleteDemoData(): Promise<number> {
   return recs.length;
 }
 
-/** Removes every local DAYLIFE record, key material, cache and log on this device. */
+/** Removes every local Day In Life record, key material, cache and log on this device. */
 export async function wipeLocal(): Promise<void> {
   lockVault();
   for (const s of ['records', 'relations', 'audit', 'syncQueue', 'blobs', 'meta', 'aiCache'] as const) await dbClear(s);

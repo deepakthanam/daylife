@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DAYLIFE - Firebase / Google Cloud setup. Run in Google Cloud Shell. Safe to re-run.
+# Day In Life - Firebase / Google Cloud setup. Run in Google Cloud Shell. Safe to re-run.
 # Creates: enabled APIs, Firebase on the project, a Firebase Web App, Firestore (default) DB,
 # an App Check debug token (dev only). Prints the values for .env.development.local.
 # Steps that have no public CLI/API (AI Logic "Get started", Google sign-in provider,

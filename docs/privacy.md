@@ -1,6 +1,6 @@
 # Privacy
 
-DAYLIFE is local-first. By default everything stays in the browser profile (IndexedDB +
+Day In Life is local-first. By default everything stays in the browser profile (IndexedDB +
 `chrome.storage`). Cloud features are optional and off until configured and enabled.
 
 ## What goes where

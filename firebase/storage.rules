@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// DAYLIFE Storage: only client-side encrypted blobs, owned by the uploader, bounded in size.
+// Day In Life Storage: only client-side encrypted blobs, owned by the uploader, bounded in size.
 service firebase.storage {
   match /b/{bucket}/o {
     match /users/{uid}/files/{fileId} {

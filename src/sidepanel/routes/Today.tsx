@@ -44,7 +44,7 @@ export default function Today() {
           <Money bills={unlocked.filter((r): r is Extract<LifeRecord, { kind: 'bill' }> => r.kind === 'bill')} />
         </>
       )}
-      <button className="btn block" style={{ marginTop: 16 }} onClick={() => nav.go('ask')}><MessageCircle size={15} /> Ask DAYLIFE</button>
+      <button className="btn block" style={{ marginTop: 16 }} onClick={() => nav.go('ask')}><MessageCircle size={15} /> Ask Day In Life</button>
     </div>
   );
 }
@@ -86,7 +86,7 @@ function Welcome() {
   const [busy, setBusy] = useState(false);
   return (
     <div className="card" style={{ marginTop: 14 }}>
-      <Empty icon={<Sun size={22} />} title="Welcome to DAYLIFE" action={
+      <Empty icon={<Sun size={22} />} title="Welcome to Day In Life" action={
         <div className="stack" style={{ maxWidth: 280, margin: '0 auto' }}>
           <button className="btn primary block" disabled={busy} onClick={async () => { setBusy(true); await loadDemoData(); toast('Demo data loaded — clearly marked DEMO'); setBusy(false); }}>
             {busy ? <span className="spinner" /> : <Sparkles size={15} />} Explore with demo data
@@ -95,7 +95,7 @@ function Welcome() {
           <button className="btn block" onClick={() => nav.go('settings')}><CalendarDays size={15} /> Connect Calendar or Gmail</button>
         </div>
       }>
-        Your private life companion. Everything you add stays on this device unless you turn on sync. Add a task above, save anything from a web page with right-click → <b>Save to DAYLIFE</b>, or explore with sample data.
+        Your private life companion. Everything you add stays on this device unless you turn on sync. Add a task above, save anything from a web page with right-click → <b>Save to Day In Life</b>, or explore with sample data.
       </Empty>
     </div>
   );

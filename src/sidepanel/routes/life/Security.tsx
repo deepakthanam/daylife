@@ -9,7 +9,7 @@ export default function Security() {
   const [tab, setTab] = useState<'message' | 'link' | 'pii'>('message');
   return (
     <div>
-      <p className="page-sub">Checks run on this device. DAYLIFE never monitors your browsing — you choose what to check.</p>
+      <p className="page-sub">Checks run on this device. Day In Life never monitors your browsing — you choose what to check.</p>
       <div className="seg" role="group" aria-label="Safety tool">
         <button aria-pressed={tab === 'message'} onClick={() => setTab('message')}>Message</button>
         <button aria-pressed={tab === 'link'} onClick={() => setTab('link')}>Link</button>

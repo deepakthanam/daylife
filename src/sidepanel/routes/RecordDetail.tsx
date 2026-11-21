@@ -52,7 +52,7 @@ export default function RecordDetail({ id, onClose }: { id: string; onClose: () 
   const pay = async () => {
     if (rec.kind !== 'bill' || !rec.data.paymentUrl) return;
     const host = new URL(rec.data.paymentUrl).hostname;
-    if (!(await confirm({ title: 'Open payment provider?', body: <>DAYLIFE will open <b>{host}</b> in a new tab. It never makes payments or fills in payment details. Check the address before paying.</>, confirm: `Open ${host}` }))) return;
+    if (!(await confirm({ title: 'Open payment provider?', body: <>Day In Life will open <b>{host}</b> in a new tab. It never makes payments or fills in payment details. Check the address before paying.</>, confirm: `Open ${host}` }))) return;
     try {
       toast((await executeAction('open_payment_page', { url: rec.data.paymentUrl }, { origin: 'user', confirmed: true })).message);
     } catch (e) {

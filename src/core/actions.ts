@@ -67,7 +67,7 @@ export const ACTIONS = {
     params: z.object({ url: z.string().url().refine((u) => new URL(u).protocol === 'https:', 'Only https payment pages') }),
     run: async (p) => {
       await chrome.tabs.create({ url: p.url });
-      return { message: 'Opened the payment provider in a new tab. DAYLIFE never makes payments.' };
+      return { message: 'Opened the payment provider in a new tab. Day In Life never makes payments.' };
     },
   }),
   delete_record: def({

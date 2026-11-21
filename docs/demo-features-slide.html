@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day In Life — Features</title>
+<style>
+  :root {
+    --bg: #f6f2ea; --surface: #fffdf8; --text: #262421; --text-2: #5f594f; --border: #e2d9c9;
+    --blue: #3b5b85; --blue-soft: #e3e9f1; --green: #3f7a5a; --green-soft: #e1eee6;
+    --amber: #9a6514; --amber-soft: #f6ead4;
+    --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  body { display: flex; align-items: center; justify-content: center; }
+  .slide { width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; padding: 4.2% 5%; display: flex; flex-direction: column; gap: 3.2%; font-size: min(1.25vw, 2.22vh); }
+  header { display: flex; align-items: center; gap: 1.4em; }
+  header img { width: 4.6em; height: 4.6em; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: 3.6em; margin: 0; letter-spacing: 0.005em; line-height: 1; }
+  .tag { color: var(--text-2); font-size: 1.45em; margin-top: 0.35em; }
+  .cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2%; }
+  .col { background: var(--surface); border: 1px solid var(--border); border-radius: 1.1em; padding: 1.6em 1.7em; box-shadow: 0 0.4em 1.6em rgba(38,36,33,0.07); opacity: 0; transform: translateY(1.2em); animation: rise 0.6s cubic-bezier(.2,.7,.2,1) forwards; }
+  .col:nth-child(2) { animation-delay: 0.15s; } .col:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .col { animation: none; opacity: 1; transform: none; } }
+  h2 { display: inline-block; font-size: 1.25em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.35em 0.8em; border-radius: 99em; margin: 0 0 1em; }
+  .ai h2 { background: var(--blue-soft); color: var(--blue); }
+  .sec h2 { background: var(--green-soft); color: var(--green); }
+  .life h2 { background: var(--amber-soft); color: var(--amber); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85em; }
+  li { font-size: 1.32em; line-height: 1.3; padding-left: 1.2em; position: relative; }
+  li::before { content: ''; position: absolute; left: 0; top: 0.48em; width: 0.45em; height: 0.45em; border-radius: 50%; }
+  .ai li::before { background: var(--blue); } .sec li::before { background: var(--green); } .life li::before { background: var(--amber); }
+  b { font-weight: 650; }
+  footer { display: flex; justify-content: space-between; align-items: center; color: var(--text-2); font-size: 1.2em; }
+  .chips { display: flex; gap: 0.6em; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--border); background: var(--surface); border-radius: 99em; padding: 0.3em 0.9em; color: var(--text); }
+</style>
+</head>
+<body>
+  <main class="slide">
+    <header>
+      <img src="../public/icons/icon128.png" alt="">
+      <div>
+        <h1>Day In Life</h1>
+        <div class="tag">Your life — organised, intelligent, protected.</div>
+      </div>
+    </header>
+
+    <section class="cols">
+      <div class="col ai">
+        <h2>Hybrid AI</h2>
+        <ul>
+          <li><b>Gemini Nano on-device</b> via Firebase AI Logic</li>
+          <li>Cloud Gemini <b>only when needed</b></li>
+          <li>Three modes: on-device · cloud · prefer on-device</li>
+          <li><b>Google Search grounding</b> for live prices</li>
+          <li>Every answer shows <b>where it ran</b></li>
+          <li>Structured output, validated before use</li>
+        </ul>
+      </div>
+      <div class="col sec">
+        <h2>Privacy &amp; Security</h2>
+        <ul>
+          <li><b>AES-GCM encrypted vault</b> with auto-lock</li>
+          <li>Highly sensitive data stays <b>local-only</b></li>
+          <li><b>Never</b> silently falls back to the cloud</li>
+          <li>Scam, link &amp; personal-data checks</li>
+          <li>No access to sign-in or payment pages</li>
+          <li>Encrypted sync · export &amp; erase anytime</li>
+        </ul>
+      </div>
+      <div class="col life">
+        <h2>Life Organiser</h2>
+        <ul>
+          <li>Today briefing · <b>Ask in plain English</b></li>
+          <li>Bills, subscriptions &amp; spending insights</li>
+          <li>Tasks, reminders, events &amp; goals</li>
+          <li>Shopping: compare, <b>best price</b>, Purchase links</li>
+          <li>Warranties, insurance &amp; car service</li>
+          <li>Reading list, research &amp; health records</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="chips"><span class="chip">Firebase AI Logic</span><span class="chip">App Check</span><span class="chip">Authentication</span><span class="chip">Firestore</span><span class="chip">Chrome Built-in AI</span></div>
+      <div>Chrome extension · open source</div>
+    </footer>
+  </main>
+</body>
+</html>

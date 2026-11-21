@@ -3,7 +3,7 @@
  *
  * - Authorization is separate from Firebase identity and incremental: each feature requests only its
  *   own scopes when the user enables it (chrome.identity.getAuthToken with `scopes`).
- * - Chrome's identity cache holds tokens; DAYLIFE never persists them and they never enter prompts.
+ * - Chrome's identity cache holds tokens; Day In Life never persists them and they never enter prompts.
  * - Queries are bounded (time window + maxResults). No mailbox crawling. Gmail bodies are not fetched:
  *   only Subject/From/Date headers and Google's short snippet.
  * - Write operations (create event/task) exist only behind explicit user confirmation in the UI.

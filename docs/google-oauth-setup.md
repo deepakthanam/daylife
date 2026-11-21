@@ -1,6 +1,6 @@
 # Google OAuth setup
 
-DAYLIFE signs in with `chrome.identity.getAuthToken` and passes the access token to Firebase Auth
+Day In Life signs in with `chrome.identity.getAuthToken` and passes the access token to Firebase Auth
 (`GoogleAuthProvider.credential(null, token)` → `signInWithCredential`, from `firebase/auth/web-extension`).
 Gmail, Calendar and Tasks scopes are requested **incrementally**, only when the user connects that service.
 OAuth tokens are never placed in AI prompts.
@@ -20,7 +20,7 @@ This writes the private key to `extension-key.pem` (git-ignored — keep it safe
 
 [Google Auth Platform](https://console.cloud.google.com/auth/overview) → *Get started*:
 
-- App name: **DAYLIFE**, support email: yours, audience: **External**, contact email: yours.
+- App name: **Day In Life**, support email: yours, audience: **External**, contact email: yours.
 - **Audience → Test users**: add the accounts that will sign in (Testing mode).
 - **Data access**: `openid`, `email`, `profile`, and for integrations
   `gmail.readonly`, `calendar.events` / `calendar.readonly`, `tasks` / `tasks.readonly`.

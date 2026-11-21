@@ -24,7 +24,7 @@ They are listed in `.gitignore`. `.env.example` must contain placeholders only.
 ## App Check in production
 
 App Check has no attestation provider for `chrome-extension://` origins, and reCAPTCHA providers load remote
-scripts that the MV3 CSP blocks. DAYLIFE therefore:
+scripts that the MV3 CSP blocks. Day In Life therefore:
 
 - uses a **debug token** only in development builds (`npm run build:dev`);
 - **fails the production build** if `VITE_APPCHECK_DEBUG_TOKEN` is set;

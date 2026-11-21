@@ -29,7 +29,7 @@ export const zPendingCapture = z.object({
 export type PendingCapture = z.infer<typeof zPendingCapture>;
 export const CAPTURE_KEY = 'pendingCapture';
 
-/** Pages where DAYLIFE will not read page content (only explicit selections). */
+/** Pages where Day In Life will not read page content (only explicit selections). */
 export function isSensitiveUrl(url: string): boolean {
   try {
     const u = new URL(url);

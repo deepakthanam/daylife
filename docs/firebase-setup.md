@@ -1,7 +1,7 @@
 # Firebase setup
 
 Cloud features (cloud inference, sign-in, sync, Remote Config) need a Firebase project. Without one,
-DAYLIFE runs local-only.
+Day In Life runs local-only.
 
 ## 1. Create / attach the project
 

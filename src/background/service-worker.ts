@@ -1,5 +1,5 @@
 /**
- * DAYLIFE background service worker (MV3). Event-driven and restart-safe:
+ * Day In Life background service worker (MV3). Event-driven and restart-safe:
  * no global state is relied upon between events, no timers/polling, no tab scanning.
  * Responsibilities: side panel behaviour, context menus, on-demand page reading after a user
  * gesture, reminder alarms -> notifications, and a validated message router.
@@ -30,7 +30,7 @@ const MENU: { id: CaptureAction; title: string; contexts: [Ctx, ...Ctx[]] }[] = 
 chrome.runtime.onInstalled.addListener(() => {
   void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: 'daylife', title: 'Save to DAYLIFE', contexts: ctx(['page', 'selection', 'link']) });
+    chrome.contextMenus.create({ id: 'daylife', title: 'Save to Day In Life', contexts: ctx(['page', 'selection', 'link']) });
     for (const m of MENU) chrome.contextMenus.create({ id: m.id, parentId: 'daylife', title: m.title, contexts: ctx(m.contexts) });
   });
   void resyncReminderAlarms();
@@ -58,21 +58,21 @@ async function capture(action: CaptureAction, tab: chrome.tabs.Tab, info: chrome
     const target = { tabId: tab.id! };
     const wantsPage = ['save_article', 'save_product', 'save_learning', 'save_news', 'save_document_ref'].includes(action) && !info.selectionText;
     if (wantsPage && base.sensitivePage) {
-      await stash({ ...base, error: 'DAYLIFE does not read sign-in, payment or banking pages. Select the text you want to save instead.' });
+      await stash({ ...base, error: 'Day In Life does not read sign-in, payment or banking pages. Select the text you want to save instead.' });
       return;
     }
     if (action === 'save_product') {
       const [res] = await chrome.scripting.executeScript({ target, func: readProduct, args: [MAX_CHARS] });
       const r = res?.result;
       if (!r) throw new Error('Could not read the page');
-      if (r.hasPasswordField && !info.selectionText) throw new Error('This page contains a password field, so DAYLIFE will only read selected text.');
+      if (r.hasPasswordField && !info.selectionText) throw new Error('This page contains a password field, so Day In Life will only read selected text.');
       await stash({ ...base, text: r.text, url: r.url, product: r.structured, truncated: r.truncated });
       return;
     }
     const [res] = await chrome.scripting.executeScript({ target, func: wantsPage ? readVisibleText : readSelection, args: [MAX_CHARS] });
     const r = res?.result;
     if (!r) throw new Error('Could not read the page');
-    if (wantsPage && r.hasPasswordField) throw new Error('This page contains a password field, so DAYLIFE will only read selected text.');
+    if (wantsPage && r.hasPasswordField) throw new Error('This page contains a password field, so Day In Life will only read selected text.');
     // Fallback to the menu's own selection text if the page returned nothing (e.g. selection in a PDF viewer).
     const text = r.text || info.selectionText?.slice(0, MAX_CHARS) || '';
     await stash({ ...base, text, url: r.url, title: r.title, truncated: r.truncated });
@@ -108,9 +108,9 @@ async function fireReminder(id: string) {
   await chrome.notifications.create(`rem:${id}`, {
     type: 'basic',
     iconUrl: chrome.runtime.getURL('icons/icon128.png'),
-    title: 'DAYLIFE reminder',
+    title: 'Day In Life reminder',
     // Sealed (highly sensitive) reminders never show their content in OS notifications.
-    message: row.sealed ? 'You have a private reminder. Open DAYLIFE to view it.' : (row.title ?? 'Reminder').slice(0, 200),
+    message: row.sealed ? 'You have a private reminder. Open Day In Life to view it.' : (row.title ?? 'Reminder').slice(0, 200),
     priority: 1,
   });
 }

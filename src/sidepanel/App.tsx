@@ -57,6 +57,18 @@ export function App() {
     vault.setIdleMinutes(settings.vaultAutoLockMinutes);
   }, [settings.vaultAutoLockMinutes]);
 
+  // Toolbar icon follows the system colour scheme (the service worker cannot read it, the panel can).
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const sfx = mq.matches ? '-dark' : '';
+      void chrome.action?.setIcon({ path: { 16: `icons/icon16${sfx}.png`, 32: `icons/icon32${sfx}.png` } }).catch(() => undefined);
+    };
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, []);
+
   // Capture hand-off from the service worker (context menu).
   useEffect(() => {
     const take = (v: unknown) => {
@@ -154,9 +166,10 @@ function Header() {
   const privacyLabel = !settings.cloudAiEnabled ? 'Private mode: cloud AI off' : firebaseConfigured ? 'Cloud AI only with your consent for personal data' : 'Local only (Firebase not configured)';
   return (
     <header className="header">
-      <button className="brand" onClick={() => go('today')} aria-label="DAYLIFE home">
-        <img className="brand-mark" src="icons/icon48.png" alt="" />
-        <span className="wordmark">DAYLIFE</span>
+      <button className="brand" onClick={() => go('today')} aria-label="Day In Life home">
+        <img className="brand-mark light" src="icons/icon48.png" alt="" />
+        <img className="brand-mark dark" src="icons/icon48-dark.png" alt="" />
+        <span className="wordmark">Day In Life</span>
       </button>
       <div className="status-dots">
         {!online && <span className="icon-btn" title="Offline - local features keep working" aria-label="Offline"><WifiOff size={16} /></span>}
@@ -202,7 +215,7 @@ class RouteErrorBoundary extends Component<{ children: ReactNode }, { error: Err
     return { error };
   }
   override componentDidCatch(error: Error) {
-    console.error('[DAYLIFE] screen crashed:', error);
+    console.error('[Day In Life] screen crashed:', error);
   }
   override render() {
     const e = this.state.error;

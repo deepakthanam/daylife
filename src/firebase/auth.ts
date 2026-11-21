@@ -5,7 +5,7 @@
  * access token for a Firebase session with signInWithCredential - which the web-extension build
  * supports directly, so no offscreen document / popup is needed. Workspace API scopes (Gmail,
  * Calendar, Tasks) are requested separately and incrementally in integrations/google.ts.
- * Tokens are never logged, persisted by DAYLIFE, sent to models, or exposed to content scripts.
+ * Tokens are never logged, persisted by Day In Life, sent to models, or exposed to content scripts.
  */
 import type { User } from 'firebase/auth/web-extension';
 import { getFirebase, cloudConfigured } from './app';

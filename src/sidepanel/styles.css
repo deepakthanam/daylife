@@ -1,4 +1,4 @@
-/* DAYLIFE design system. Locally bundled, no external fonts or images. */
+/* Day In Life design system. Locally bundled, no external fonts or images. */
 :root {
   --bg: #f6f2ea;
   --surface: #fffdf8;
@@ -63,8 +63,16 @@ a { color: var(--blue); text-underline-offset: 2px; }
   border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5;
 }
 .brand { display: flex; align-items: center; gap: 8px; margin-right: auto; background: none; border: 0; padding: 0; cursor: pointer; }
-.brand-mark { width: 24px; height: 24px; border-radius: 7px; display: block; }
-.wordmark { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.14em; font-size: 15px; }
+.brand-mark { width: 26px; height: 26px; display: block; }
+/* Logo follows the panel theme: light artwork by default, pale artwork on dark surfaces. */
+.brand-mark.dark { display: none; }
+:root[data-theme='dark'] .brand-mark.light { display: none; }
+:root[data-theme='dark'] .brand-mark.dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .brand-mark.light { display: none; }
+  :root:not([data-theme='light']) .brand-mark.dark { display: block; }
+}
+.wordmark { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.01em; font-size: 15px; white-space: nowrap; }
 .status-dots { display: flex; align-items: center; gap: 2px; }
 .icon-btn {
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent;

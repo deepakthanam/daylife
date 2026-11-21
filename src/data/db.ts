@@ -41,7 +41,7 @@ export function openDb(): Promise<IDBDatabase> {
       resolve(db);
     };
     req.onerror = () => reject(req.error);
-    req.onblocked = () => reject(new Error('IndexedDB upgrade blocked by another DAYLIFE view'));
+    req.onblocked = () => reject(new Error('IndexedDB upgrade blocked by another Day In Life view'));
   });
   return dbPromise;
 }

@@ -35,7 +35,7 @@ export default function Finance() {
 
   return (
     <div>
-      <p className="page-sub">DAYLIFE never makes payments. It tracks what’s due and hands you off to your provider.</p>
+      <p className="page-sub">Day In Life never makes payments. It tracks what’s due and hands you off to your provider.</p>
       <div className="row between">
         <div className="seg" role="group" aria-label="Finance view">
           <button aria-pressed={tab === 'bills'} onClick={() => setTab('bills')}>Bills ({pending.length})</button>
