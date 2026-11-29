@@ -2,7 +2,7 @@
 
 > Copy each section into the matching Devpost field. Replace the two `TODO` links before submitting.
 
----
+--- 
 
 ## Project name
 Day In Life

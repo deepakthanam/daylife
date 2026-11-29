@@ -1,6 +1,6 @@
 # Engineering handover
 
-Status as of 2026-11-21. Firebase project used for verification: `fbailogic26vrt-3030`.
+Status as of 2026-11-21 (verified on the earlier project `fbailogic26vrt-3030`). Current Firebase project: `dayinlife-ai` (moved 2026-11-29).
 
 ## Verified in the real extension (dev build, Chrome 158)
 

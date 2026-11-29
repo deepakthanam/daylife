@@ -13,3 +13,7 @@ ui-debug.log
 .firebase/
 *.pem
 .firebaserc
+
+# Downloaded OAuth client files
+secs/
+client_secret_*.json

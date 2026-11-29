@@ -6,7 +6,7 @@
 # Chrome-extension OAuth client) are printed at the end as console steps.
 set -euo pipefail
 
-PROJECT_ID="${PROJECT_ID:-fbailogic26vrt-3030}"
+PROJECT_ID="${PROJECT_ID:-dayinlife-ai}"
 FIRESTORE_LOCATION="${FIRESTORE_LOCATION:-nam5}"   # e.g. eur3 for Europe. Cannot be changed later.
 APP_NAME="DAYLIFE"
 FB="https://firebase.googleapis.com/v1beta1"
